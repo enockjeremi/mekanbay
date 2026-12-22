@@ -1,26 +1,42 @@
 # Mekanbay 🔧
 
-> Multi-tenant SaaS platform for automotive repair shops, built for the Latin American market.
+> Repair shop management app for Android, for car and motorcycle repair shops and mobile mechanics in Latin America and the United States.
 
-Mekanbay helps repair shops manage their entire operation in one place — service orders, appointments, vehicle reception, inventory, and customer history — accessible from both web and mobile.
+**Website:** [mekanbay.com](https://mekanbay.com) · **Status:** free beta for Android
+
+Mekanbay brings a shop's daily operation into one app on the phone: repair orders, diagnosis, PDF estimates, parts inventory, payments, appointments and the service history of every vehicle.
 
 ---
 
 ## The Problem
 
-Most automotive repair shops in Latin America still manage their operations manually or with generic tools that weren't built for the industry. Mekanbay is designed specifically for this context: unreliable connectivity, mobile-first users, and the real workflow of a mechanic shop.
+Many repair shops still run on paper or on desktop software tied to a single computer. Mekanbay was born in 2023 from the experience of working at a shop like that, with two goals: keep the shop's information available on the phone wherever the work happens, and document every fault in detail, because some problems have no simple fix.
 
 ---
 
-## Core Features
+## Features
 
-- 🏢 **Multi-tenant architecture** — each shop is fully isolated with its own data
-- 📋 **Service orders** — create, track, and manage repair jobs end to end
-- 📅 **Appointments** — schedule and manage customer visits
-- 🚗 **Vehicle reception** — log vehicle condition on arrival
-- 👥 **Customer & vehicle history** — full service records per client
-- 🔔 **Real-time notifications** — keep staff and customers informed
-- 📱 **Mobile app** — built for mechanics on the shop floor
+- 📋 **Repair orders** through intake, diagnosis, work and delivery
+- 🔍 **Diagnosis** with findings, photos and DTC codes, each linked to the service that fixes it
+- 📄 **PDF estimates and diagnosis reports**, shared by WhatsApp or sent by email
+- 📦 **Parts inventory** that updates when parts are used on an order, with parts on order and their expected arrival date
+- 💵 **Payments**: full or partial, by payment method, with the balance of each order
+- 📅 **Appointments** with push reminders
+- 🚗 **Customers, fleets and vehicle history**, with date and mileage for every service
+- 📊 **Statistics and Excel export** of all the shop's data
+- 🌎 **Regional settings**: currency, date format and, in the United States, sales tax
+
+---
+
+## Platforms
+
+| Platform | Status |
+|---|---|
+| Android app | ✅ Beta |
+| iPhone app | 📋 Planned |
+| Website ([mekanbay.com](https://mekanbay.com)) | ✅ Live: product information and beta sign-up |
+
+Mekanbay is a mobile app. The website is informational; the shop's work is done in the app.
 
 ---
 
@@ -33,16 +49,17 @@ Most automotive repair shops in Latin America still manage their operations manu
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-### Web
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-
 ### Mobile
 ![React Native](https://img.shields.io/badge/React_Native-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Expo](https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white)
 
+### Website
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+
 ### Monorepo
 ![Turborepo](https://img.shields.io/badge/Turborepo-EF4444?style=flat-square&logo=turborepo&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white)
 
 ---
 
@@ -51,13 +68,11 @@ Most automotive repair shops in Latin America still manage their operations manu
 ```
 mekanbay/
 ├── apps/
-│   ├── api/          # NestJS backend (REST API)
-│   ├── web/          # Next.js web application
-│   └── mobile/       # React Native / Expo mobile app
-├── packages/
-│   ├── ui/           # Shared UI components
-│   ├── types/        # Shared TypeScript types
-│   └── config/       # Shared configs (ESLint, TS, Tailwind)
+│   ├── api/          # NestJS REST API with Prisma and PostgreSQL
+│   ├── mobile/       # React Native / Expo app (Android)
+│   └── web/          # Astro static site for mekanbay.com
+└── packages/
+    └── types/        # Shared TypeScript types
 ```
 
 **Key architectural decisions:**
@@ -65,24 +80,7 @@ mekanbay/
 - Shared-database multitenancy with tenant isolation via `workshopId`
 - Dual JWT authentication (access token + refresh token)
 - Standardized API response structure across all endpoints
-- Prisma 7 with driver adapter pattern
-- CUID for all entity IDs
-
----
-
-## Status
-
-🚧 **Currently in active development**
-
-| Module | Status |
-|---|---|
-| Authentication | ✅ Complete |
-| Multi-tenant architecture | ✅ Complete |
-| Workshop management | 🔄 In progress |
-| Service orders | 🔄 In progress |
-| Appointments | 📋 Planned |
-| Mobile app | 🔄 In progress |
-| Web dashboard | 📋 Planned |
+- Over-the-air app updates with EAS Update
 
 ---
 
